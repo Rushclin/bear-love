@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bear Love 🐻💕</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .heart-bleeding {
+            animation: bleed 2s ease-in-out infinite;
+        }
+        
+        @keyframes bleed {
+            0%, 100% { transform: scale(1); filter: hue-rotate(0deg); }
+            50% { transform: scale(1.1); filter: hue-rotate(20deg); }
+        }
+        
+        .bear-bounce {
+            animation: bounce 3s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .no-button {
+            transition: all 0.3s ease;
+        }
+        
+        .heart-explosion {
+            animation: heartExplosion 2s ease-out forwards;
+        }
+        
+        @keyframes heartExplosion {
+            0% { transform: scale(0) rotate(0deg); opacity: 1; }
+            50% { transform: scale(1.5) rotate(180deg); opacity: 0.8; }
+            100% { transform: scale(2) rotate(360deg); opacity: 0; }
+        }
+        
+        .floating-heart {
+            animation: floatUp 4s ease-out forwards;
+        }
+        
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0) rotate(0deg); opacity: 1; }
+            25% { transform: translateY(-50px) scale(0.5) rotate(90deg); opacity: 1; }
+            50% { transform: translateY(-100px) scale(1) rotate(180deg); opacity: 0.8; }
+            75% { transform: translateY(-150px) scale(1.2) rotate(270deg); opacity: 0.6; }
+            100% { transform: translateY(-250px) scale(0.8) rotate(360deg); opacity: 0; }
+        }
+        
+        /* Added more heart animation variants */
+        .floating-heart-left {
+            animation: floatLeft 3s ease-out forwards;
+        }
+        
+        @keyframes floatLeft {
+            0% { transform: translateX(0) translateY(0) scale(0); opacity: 1; }
+            100% { transform: translateX(-150px) translateY(-200px) scale(1.5); opacity: 0; }
+        }
+        
+        .floating-heart-right {
+            animation: floatRight 3s ease-out forwards;
+        }
+        
+        @keyframes floatRight {
+            0% { transform: translateX(0) translateY(0) scale(0); opacity: 1; }
+            100% { transform: translateX(150px) translateY(-200px) scale(1.5); opacity: 0; }
+        }
+        
+        .floating-heart-spiral {
+            animation: floatSpiral 4s ease-out forwards;
+        }
+        
+        @keyframes floatSpiral {
+            0% { transform: translateX(0) translateY(0) scale(0) rotate(0deg); opacity: 1; }
+            25% { transform: translateX(50px) translateY(-50px) scale(0.8) rotate(90deg); opacity: 1; }
+            50% { transform: translateX(0) translateY(-100px) scale(1.2) rotate(180deg); opacity: 0.8; }
+            75% { transform: translateX(-50px) translateY(-150px) scale(1) rotate(270deg); opacity: 0.6; }
+            100% { transform: translateX(0) translateY(-200px) scale(0.5) rotate(360deg); opacity: 0; }
+        }
+        
+        .celebration {
+            animation: celebrate 1s ease-in-out infinite;
+        }
+        
+        @keyframes celebrate {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1) rotate(-5deg); }
+            75% { transform: scale(1.1) rotate(5deg); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Improved mobile responsiveness and centering */
+        .main-container {
+            min-height: 100vh;
+            min-height: 100dvh; /* Dynamic viewport height for mobile */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            overflow-x: hidden;
+        }
+        
+        @media (max-width: 640px) {
+            .main-container {
+                padding: 0.5rem;
+                align-items: flex-start;
+                padding-top: 2rem;
+            }
+            
+            .bear-size {
+                font-size: 4rem;
+            }
+            
+            .heart-bleeding {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body class="h-full">
+    <!-- Improved container structure for better mobile centering -->
+    <div class="main-container">
+        <div class="text-center max-w-md mx-auto w-full">
+            <!-- Sticker cœur saignant de joie en haut -->
+            <div class="mb-6 sm:mb-8">
+                <div class="text-4xl sm:text-6xl heart-bleeding">💖</div>
+            </div>
+            
+            <!-- Ours qui pose la question -->
+            <div class="bg-white/20 backdrop-blur-lg rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/30">
+                <div class="text-6xl sm:text-8xl mb-4 sm:mb-6 bear-bounce bear-size">🐻</div>
+                
+                <div class="mb-6 sm:mb-8">
+                    <h1 class="text-xl sm:text-2xl font-bold text-white mb-4">Est-ce que tu m'aimes ?</h1>
+                    <div class="text-3xl sm:text-4xl mb-4">💕</div>
+                </div>
+                
+                <!-- Boutons de réponse -->
+                <div id="buttons-container" class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button 
+                        id="yes-btn" 
+                        class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-6 sm:px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg w-full sm:w-auto"
+                    >
+                        Oui 💕
+                    </button>
+                    
+                    <button 
+                        id="no-btn" 
+                        class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 sm:px-8 rounded-full no-button shadow-lg w-full sm:w-auto"
+                    >
+                        Non 💔
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Zone d'animation pour les cœurs -->
+            <div id="hearts-container" class="fixed inset-0 pointer-events-none z-50"></div>
+            
+            <!-- Message de succès -->
+            <div id="success-message" class="hidden mt-6 sm:mt-8 bg-pink-500/20 backdrop-blur-lg rounded-2xl p-4 sm:p-6 border border-pink-300/30">
+                <div class="text-4xl sm:text-6xl mb-4">🎉</div>
+                <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">Je savais que tu m'aimais ! 💕</h2>
+                <p class="text-sm sm:text-base text-white/80">Profite de ta soirée ma douce 🎵</p>
+                <div class="text-3xl sm:text-4xl mt-4 celebration">🐻💖</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio lofi (sera joué quand on clique sur Oui) -->
+    <audio id="lofi-audio" loop>
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+
+    <script>
+        let noButtonPosition = 0;
+        let moveDirection = 1;
+        let heartInterval;
+        
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const buttonsContainer = document.getElementById('buttons-container');
+        const successMessage = document.getElementById('success-message');
+        const heartsContainer = document.getElementById('hearts-container');
+        const lofiAudio = document.getElementById('lofi-audio');
+        
+        // Fonction pour déplacer le bouton "Non"
+        function moveNoButton() {
+            const container = buttonsContainer.getBoundingClientRect();
+            const containerWidth = Math.min(container.width, window.innerWidth - 40);
+            
+            if (moveDirection === 1) {
+                noBtn.style.transform = `translateX(${Math.min(containerWidth * 0.3, 100)}px)`;
+                moveDirection = -1;
+            } else {
+                noBtn.style.transform = `translateX(-${Math.min(containerWidth * 0.3, 100)}px)`;
+                moveDirection = 1;
+            }
+        }
+        
+        function createFloatingHeart(animationType = 'normal') {
+            const heart = document.createElement('div');
+            const heartEmojis = ['💕', '💖', '💗', '💝', '💘', '❤️', '💜', '🧡', '💛', '💚', '💙'];
+            heart.innerHTML = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            
+            const sizes = ['text-2xl', 'text-3xl', 'text-4xl', 'text-5xl'];
+            const size = sizes[Math.floor(Math.random() * sizes.length)];
+            
+            let animationClass = 'floating-heart';
+            switch(animationType) {
+                case 'left':
+                    animationClass = 'floating-heart-left';
+                    break;
+                case 'right':
+                    animationClass = 'floating-heart-right';
+                    break;
+                case 'spiral':
+                    animationClass = 'floating-heart-spiral';
+                    break;
+                default:
+                    animationClass = 'floating-heart';
+            }
+            
+            heart.className = `fixed ${size} ${animationClass} pointer-events-none`;
+            heart.style.left = (Math.random() * (window.innerWidth - 100)) + 'px';
+            heart.style.top = (window.innerHeight - 100) + 'px';
+            heart.style.animationDelay = Math.random() * 1 + 's';
+            heart.style.zIndex = '1000';
+            
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.remove();
+                }
+            }, 4000);
+        }
+        
+        function createHeartExplosion() {
+            // Initial massive explosion
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const animationTypes = ['normal', 'left', 'right', 'spiral'];
+                    const randomType = animationTypes[Math.floor(Math.random() * animationTypes.length)];
+                    createFloatingHeart(randomType);
+                }, i * 50);
+            }
+            
+            // Continuous heart rain during celebration
+            heartInterval = setInterval(() => {
+                if (!successMessage.classList.contains('hidden')) {
+                    for (let i = 0; i < 8; i++) {
+                        setTimeout(() => {
+                            const animationTypes = ['normal', 'left', 'right', 'spiral'];
+                            const randomType = animationTypes[Math.floor(Math.random() * animationTypes.length)];
+                            createFloatingHeart(randomType);
+                        }, i * 100);
+                    }
+                } else {
+                    clearInterval(heartInterval);
+                }
+            }, 1500);
+        }
+        
+        function playLofiMusic() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            
+            const playTone = (frequency, duration, delay = 0) => {
+                setTimeout(() => {
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + duration);
+                }, delay);
+            };
+            
+            const notes = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88];
+            const pattern = [0, 2, 4, 2, 1, 3, 5, 3];
+            
+            pattern.forEach((noteIndex, i) => {
+                playTone(notes[noteIndex], 0.5, i * 600);
+            });
+            
+            setTimeout(() => {
+                if (!successMessage.classList.contains('hidden')) {
+                    playLofiMusic();
+                }
+            }, pattern.length * 600);
+        }
+        
+        // Event listeners
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('touchstart', moveNoButton);
+        
+        yesBtn.addEventListener('click', () => {
+            buttonsContainer.style.display = 'none';
+            successMessage.classList.remove('hidden');
+            successMessage.classList.add('fade-in');
+            
+            createHeartExplosion();
+            
+            setTimeout(() => {
+                playLofiMusic();
+            }, 500);
+            
+            const bear = document.querySelector('.bear-bounce');
+            bear.classList.add('celebration');
+        });
+        
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+        
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        createFloatingHeart();
+                    }, i * 800);
+                }
+            }, 1000);
+        });
+        
+        window.addEventListener('orientationchange', () => {
+            setTimeout(() => {
+                noBtn.style.transform = 'translateX(0)';
+                moveDirection = 1;
+            }, 100);
+        });
+    </script>
+</body>
+</html>
